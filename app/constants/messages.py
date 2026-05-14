@@ -1,0 +1,8 @@
+USER_NOT_FOUND = "User not found"
+EMAIL_ALREADY_EXISTS = "Email already exists"
+USERNAME_ALREADY_EXISTS = "Username already exists"
+USER_CREATED_SUCCESSFULLY = "User created successfully"
+USER_UPDATED_SUCCESSFULLY = "User updated successfully"
+USER_DEACTIVATED_SUCCESSFULLY = "User deactivated successfully"
+USER_FETCHED_SUCCESSFULLY = "User fetched successfully"
+USERS_FETCHED_SUCCESSFULLY = "Users fetched successfully"
