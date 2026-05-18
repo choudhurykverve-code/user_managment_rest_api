@@ -16,6 +16,6 @@ engine = create_engine(DB_URL)
 class Base(DeclarativeBase):
     pass
 
-Session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
