@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict
 from datetime import datetime
 
-class UserResponse:
+class UserResponse(BaseModel):
     id : int 
     username : str
     email : str
