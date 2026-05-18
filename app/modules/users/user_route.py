@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import select, or_
 from app.model.user_model import User
-from exceptions.handler import raise_user_not_found, raise_email_already_exists
+from app.exceptions.handlers import raise_user_not_found, raise_email_already_exists
 from app.dto.user_schema import UserCreate,UserUpdate
 from app.constants.messages import USER_DEACTIVATED_SUCCESSFULLY
 
@@ -10,7 +10,7 @@ def create_user(db:Session, user:UserCreate):
     existsing_user = db.query(User).filter(User.email == user.email).first()
 
     if existsing_user:
-        raise_email_already_exists
+        raise_email_already_exists()
 
     new_user = User(
         username = user.username,
@@ -34,7 +34,7 @@ def get_user_by_id(db:Session, user_id:int):
     user = db.query(User).filter(User.id==user_id, User.is_active == True).first()
 
     if not user:
-        raise_user_not_found
+        raise_user_not_found()
 
     return user
 
